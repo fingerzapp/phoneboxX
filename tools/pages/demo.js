@@ -337,8 +337,11 @@
   };
 
   // ---- made-up computer
+  const heroDemo = new URLSearchParams(location.search).has('heroHot') ? 'hot' : new URLSearchParams(location.search).has('heroNormal') ? 'normal' : null;
   const demoSensors = () => [
     { id: '/lpc/nct6798d/0/fan/1', name: 'CPU Fan', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(33, 780, 1240, 0, 15)), unit: 'RPM' },
+    { id: '/demo/lpc/control/cpu-fan', name: 'CPU Fan', hardware: 'Nuvoton NCT6798D', value: heroDemo === 'hot' ? 97 : 75, unit: '%' },
+    { id: '/demo/lpc/control/pump', name: 'Pump Fan', hardware: 'Nuvoton NCT6798D', value: heroDemo === 'hot' ? 92 : 78, unit: '%' },
     { id: '/lpc/nct6798d/0/temperature/2', name: 'Motherboard', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(80, 36, 41) * 10) / 10, unit: '°C' },
     { id: '/lpc/nct6798d/0/voltage/1', name: '+12V', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(20, 12.02, 12.12) * 1000) / 1000, unit: 'V' },
     { id: '/nvme/0/temperature/0', name: 'Temperature', hardware: 'Demo SSD 1TB', value: Math.round(wave(70, 42, 49)), unit: '°C' },
@@ -386,7 +389,7 @@
       events: since == null ? [] : events.filter((e) => e.seq > since),
       rtss: window.__demoRtss || demoRtssSnapshot(true),
       pc: {
-        cpu: Math.max(1, wave(37, 8, 46, 0, 6)), cpuName: 'AMD Ryzen 9 7950X 16-Core Processor', cpuTemp: wave(60, 52, 68), cpuPower: wave(41, 38, 96, 2, 4),
+        cpu: heroDemo === 'hot' ? 92 : heroDemo === 'normal' ? 42 : Math.max(1, wave(37, 8, 46, 0, 6)), cpuName: 'AMD Ryzen 9 7950X 16-Core Processor', cpuTemp: heroDemo === 'hot' ? 84 : heroDemo === 'normal' ? 61 : wave(60, 52, 68), cpuPower: wave(41, 38, 96, 2, 4),
         cpuCores: Array.from({ length: 16 }, (_, i) => ({ number: i + 1, clockMhz: wave(30, 3200, 5400, i, 40), load: Math.max(0, wave(23, 2, 88, i, 12)) })),
         ramUsedGb: wave(120, 21, 24), ramTotalGb: 64, swapUsedGb: wave(90, 1.2, 2.4), swapTotalGb: 8, netDownBps: Math.max(0, wave(23, 0.2e6, 9e6, 0, 1e6)), netUpBps: Math.max(0, wave(17, 40e3, 600e3, 1, 50e3)),
         uptimeSec: 3 * 86400 + 5 * 3600 + Math.floor((now() - START) / 1000), seq: Math.floor(now() / 1000),
@@ -398,8 +401,8 @@
           { name: 'D:', usedGb: 1450, totalGb: 2000, readBps: Math.max(0, wave(41, 0, 12e6, 2, 1e6)), writeBps: Math.max(0, wave(37, 0, 6e6, 3, 1e6)), tempC: Math.round(wave(61, 33, 36, 2, 0.4) * 10) / 10 }, { name: 'E:', usedGb: 310, totalGb: 4000 }],
         ...(() => {
           const gpus = [
-            { name: 'NVIDIA GeForce RTX 4080', util: Math.max(0, wave(29, 4, 38, 2, 4)), temp: wave(50, 46, 61), power: wave(29, 38, 140, 2),
-              powerLimit: 320, clock: 2520, fan: 34, vramUsed: 5.8, vramTotal: 16, vendor: 'nvidia', source: 'nvidia-smi+windows', integrated: false,
+            { name: 'NVIDIA GeForce RTX 4080', util: heroDemo === 'hot' ? 97 : heroDemo === 'normal' ? 38 : Math.max(0, wave(29, 4, 38, 2, 4)), temp: heroDemo === 'hot' ? 82 : heroDemo === 'normal' ? 52 : wave(50, 46, 61), power: wave(29, 38, 140, 2),
+              powerLimit: 320, clock: 2520, fan: heroDemo === 'hot' ? 96 : heroDemo === 'normal' ? 68 : 34, vramUsed: 5.8, vramTotal: 16, vendor: 'nvidia', source: 'nvidia-smi+windows', integrated: false,
               memClock: 11201, sharedUsed: 0.3, sharedTotal: 31.9, powerPct: null, fanRpm: 1180, tempMax: 90, driver: '596.36', hotSpot: null, memTemp: null },
             { name: 'AMD Radeon(TM) Graphics', util: Math.max(0, wave(41, 0, 6, 0, 1)), temp: wave(60, 50, 58), power: null, powerLimit: null,
               vramUsed: 0.1, vramTotal: 0.5, fan: null, clock: null, vendor: 'amd', source: 'windows', integrated: true, memClock: 2400,

@@ -93,6 +93,13 @@ public class LhmSensorsTests
                 W("stat", "cpu", "/left-over"), W("stat", "sensor", ""), W("stat", "sensor", new string('x', LhmSensors.MaxIdLength + 1))] },
             new PageConfig { Enabled = false, Widgets = [W("stat", "sensor", "/off")] }] };
         Assert.Equal(["/a", "/b"], LhmSensors.Shown(cfg).Order());
+        var hero = new WidgetConfig { Type = "hero" };
+        hero.Set("cpuFanSensor", "/fan");
+        hero.Set("pumpSensor", "/pump");
+        hero.Set("gpuFanMode", "rpm");
+        hero.Set("gpuFanSensor", "/gpu-fan");
+        var heroCfg = new AgentConfig { Pages = [new PageConfig { Widgets = [hero] }] };
+        Assert.Equal(["/fan", "/gpu-fan", "/pump"], LhmSensors.Shown(heroCfg).Order());
     }
 
     [Fact]

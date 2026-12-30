@@ -19,17 +19,26 @@ internal static partial class LhmSensors
     internal const int MaxShown = 64, MaxListed = 2000, MaxIdLength = 300;
     private const int MaxDepth = 12;
 
-    /// <summary>The ids of the sensors that widgets on enabled pages show: their Sensor option, while their metric is a sensor.</summary>
-    internal static HashSet<string> Shown(AgentConfig cfg) => cfg.Widgets(enabledPagesOnly: true)
-        .Where(w => w.Type switch
+    /// <summary>The ids of the sensors that widgets on enabled pages show: their Sensor option, while their metric is a sensor,
+    /// and the fan and pump sensors a Hero clusters widget names.</summary>
+    internal static HashSet<string> Shown(AgentConfig cfg)
+    {
+        var ids = new List<string>();
+        foreach (var w in cfg.Widgets(enabledPagesOnly: true))
         {
-            "stat" or "gauge" => w.Str("metric") == Metric,
-            "chart" => w.Opt("metrics") is { ValueKind: JsonValueKind.Array } series
-                && series.EnumerateArray().Any(v => v.ValueKind == JsonValueKind.String && v.GetString() == Metric),
-            _ => false,
-        })
-        .Select(w => w.Str("sensor")).OfType<string>().Where(id => id.Length is > 0 and <= MaxIdLength)
-        .Distinct(StringComparer.Ordinal).Take(MaxShown).ToHashSet(StringComparer.Ordinal);
+            if (w.Type is "stat" or "gauge" && w.Str("metric") == Metric) ids.Add(w.Str("sensor") ?? "");
+            else if (w.Type == "chart" && w.Opt("metrics") is { ValueKind: JsonValueKind.Array } series
+                && series.EnumerateArray().Any(v => v.ValueKind == JsonValueKind.String && v.GetString() == Metric))
+                ids.Add(w.Str("sensor") ?? "");
+            else if (w.Type == "hero")
+            {
+                ids.Add(w.Str("cpuFanSensor") ?? "");
+                ids.Add(w.Str("pumpSensor") ?? "");
+                if (w.Str("gpuFanMode") is "control" or "rpm") ids.Add(w.Str("gpuFanSensor") ?? "");
+            }
+        }
+        return ids.Where(id => id.Length is > 0 and <= MaxIdLength).Distinct(StringComparer.Ordinal).Take(MaxShown).ToHashSet(StringComparer.Ordinal);
+    }
 
     /// <summary>The sensors in a <c>data.json</c> tree, in its order: all of them, or only the <paramref name="wanted"/> ones.</summary>
     internal static List<LhmSensorReading> Read(JsonElement root, IReadOnlySet<string>? wanted = null)
