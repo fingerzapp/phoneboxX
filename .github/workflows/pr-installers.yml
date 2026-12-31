@@ -85,8 +85,11 @@ jobs:
           Set-Content -Path dist/INSTALL.txt -Value @"
           PhoneBox $env:PHONEBOX_VERSION test build from this pull request.
 
-          Windows agent: unzip PhoneBoxAgent-$env:PHONEBOX_VERSION-win-x64.zip and run PhoneBoxAgent.exe.
-          Quit the installed agent first. Settings stay in %APPDATA%\PhoneBox.
+          Windows agent: quit PhoneBox, then copy the unzipped files into %LOCALAPPDATA%\PhoneBox\app
+          and start PhoneBoxAgent.exe from that folder. Settings stay in %APPDATA%\PhoneBox.
+          This build checks ersinkoc/phonebox for releases. Turn off Settings > General > Updates >
+          "Install new releases automatically", and do not press Update now, or a newer official
+          release will replace this agent.
 
           $note
           "@

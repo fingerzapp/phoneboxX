@@ -79,7 +79,7 @@ test('the picker lists the sensors by hardware, searches them and saves the id',
   await settings(page, '');
   await page.locator('#canvas .wb').first().click();
   const pick = page.locator('select', { has: page.locator('optgroup[label="Nuvoton NCT6798D"]') });
-  await expect(pick.locator('option')).toHaveCount(5); // none, and the demo's four
+  await expect(pick.locator('option')).toHaveCount(7); // none, and the demo's six
   await page.getByRole('searchbox', { name: 'Search sensors' }).fill('nuvoton rpm');
   await expect(pick.locator('option')).toHaveCount(2);
   await pick.selectOption(FAN);
