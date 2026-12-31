@@ -60,7 +60,7 @@ jobs:
       - name: Build the release APK
         shell: pwsh
         working-directory: android
-        run: .\gradlew.bat assembleRelease --console=plain
+        run: .\gradlew.bat assembleGithubRelease --console=plain
       - name: Publish the Windows x64 agent
         shell: pwsh
         run: |
@@ -75,7 +75,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item android/app/build/outputs/apk/release/app-release.apk "dist/PhoneBox-$env:PHONEBOX_VERSION.apk"
+          Copy-Item android/app/build/outputs/apk/github/release/app-github-release.apk "dist/PhoneBox-$env:PHONEBOX_VERSION.apk"
           Compress-Archive -Path out/* -DestinationPath "dist/PhoneBoxAgent-$env:PHONEBOX_VERSION-win-x64.zip"
           $note = if ('${{ steps.signing.outputs.kind }}' -eq 'release') {
             'This APK is signed with the repository release keystore. If that is the same key as the official PhoneBox release, Android can update the installed app in place.'
