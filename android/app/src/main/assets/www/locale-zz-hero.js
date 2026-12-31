@@ -1,15 +1,7 @@
 'use strict';
-// Hero clusters widget and LibreHardwareMonitor sensor picker. See docs/DEVELOPMENT.md for the locale checks.
+// Hero clusters widget. See docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {
-    "strings": {
-      "s.lhm.search": "Search sensors",
-      "s.lhm.loading": "Loading sensors…",
-      "s.lhm.unavailable": "LibreHardwareMonitor is not available. Start its web server on this computer.",
-      "s.lhm.empty": "No matching sensors",
-      "s.lhm.none": "None",
-      "s.lhm.other": "Other"
-    },
     "catalog": {
       "Hero clusters": "Hero clusters",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.",
@@ -28,14 +20,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "tr": {
-    "strings": {
-      "s.lhm.search": "Sensör ara",
-      "s.lhm.loading": "Sensörler yükleniyor…",
-      "s.lhm.unavailable": "LibreHardwareMonitor yok. Bu bilgisayarda web sunucusunu başlatın.",
-      "s.lhm.empty": "Eşleşen sensör yok",
-      "s.lhm.none": "Yok",
-      "s.lhm.other": "Diğer"
-    },
     "catalog": {
       "Hero clusters": "Gösterge kümeleri",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU ve GPU için araç göstergesi kümeleri: yük, sıcaklık, fanlar ve AIO pompası.",
@@ -63,14 +47,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "de": {
-    "strings": {
-      "s.lhm.search": "Sensoren suchen",
-      "s.lhm.loading": "Sensoren werden geladen…",
-      "s.lhm.unavailable": "LibreHardwareMonitor ist nicht verfügbar. Starten Sie den Webserver auf diesem Computer.",
-      "s.lhm.empty": "Keine passenden Sensoren",
-      "s.lhm.none": "Keine",
-      "s.lhm.other": "Sonstige"
-    },
     "catalog": {
       "Hero clusters": "Hero-Cluster",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU- und GPU-Cluster wie im Auto: Last, Temperatur, Lüfter und die AIO-Pumpe.",
@@ -98,14 +74,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "fr": {
-    "strings": {
-      "s.lhm.search": "Rechercher des capteurs",
-      "s.lhm.loading": "Chargement des capteurs…",
-      "s.lhm.unavailable": "LibreHardwareMonitor n’est pas disponible. Démarrez son serveur web sur cet ordinateur.",
-      "s.lhm.empty": "Aucun capteur correspondant",
-      "s.lhm.none": "Aucun",
-      "s.lhm.other": "Autre"
-    },
     "catalog": {
       "Hero clusters": "Clusters héro",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Clusters CPU et GPU façon tableau de bord : charge, température, ventilateurs et pompe AIO.",
@@ -133,14 +101,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "es": {
-    "strings": {
-      "s.lhm.search": "Buscar sensores",
-      "s.lhm.loading": "Cargando sensores…",
-      "s.lhm.unavailable": "LibreHardwareMonitor no está disponible. Inicia su servidor web en este equipo.",
-      "s.lhm.empty": "No hay sensores coincidentes",
-      "s.lhm.none": "Ninguno",
-      "s.lhm.other": "Otros"
-    },
     "catalog": {
       "Hero clusters": "Grupos principales",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Grupos de CPU y GPU tipo salpicadero: carga, temperatura, ventiladores y bomba AIO.",
@@ -168,14 +128,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "it": {
-    "strings": {
-      "s.lhm.search": "Cerca sensori",
-      "s.lhm.loading": "Caricamento sensori…",
-      "s.lhm.unavailable": "LibreHardwareMonitor non è disponibile. Avvia il suo server web su questo computer.",
-      "s.lhm.empty": "Nessun sensore corrispondente",
-      "s.lhm.none": "Nessuno",
-      "s.lhm.other": "Altro"
-    },
     "catalog": {
       "Hero clusters": "Cluster principali",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Cluster CPU e GPU da cruscotto: carico, temperatura, ventole e pompa AIO.",
@@ -203,14 +155,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "pt": {
-    "strings": {
-      "s.lhm.search": "Pesquisar sensores",
-      "s.lhm.loading": "A carregar sensores…",
-      "s.lhm.unavailable": "O LibreHardwareMonitor não está disponível. Inicie o servidor web neste computador.",
-      "s.lhm.empty": "Nenhum sensor correspondente",
-      "s.lhm.none": "Nenhum",
-      "s.lhm.other": "Outro"
-    },
     "catalog": {
       "Hero clusters": "Conjuntos principais",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Conjuntos de CPU e GPU tipo tablier: carga, temperatura, ventoinhas e bomba AIO.",
@@ -238,14 +182,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "pt-BR": {
-    "strings": {
-      "s.lhm.search": "Pesquisar sensores",
-      "s.lhm.loading": "Carregando sensores…",
-      "s.lhm.unavailable": "O LibreHardwareMonitor não está disponível. Inicie o servidor web neste computador.",
-      "s.lhm.empty": "Nenhum sensor correspondente",
-      "s.lhm.none": "Nenhum",
-      "s.lhm.other": "Outro"
-    },
     "catalog": {
       "Hero clusters": "Conjuntos principais",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Conjuntos de CPU e GPU estilo painel: carga, temperatura, ventoinhas e bomba AIO.",
@@ -273,14 +209,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "ro": {
-    "strings": {
-      "s.lhm.search": "Caută senzori",
-      "s.lhm.loading": "Se încarcă senzorii…",
-      "s.lhm.unavailable": "LibreHardwareMonitor nu este disponibil. Pornește serverul web pe acest computer.",
-      "s.lhm.empty": "Niciun senzor potrivit",
-      "s.lhm.none": "Niciunul",
-      "s.lhm.other": "Altele"
-    },
     "catalog": {
       "Hero clusters": "Clustere principale",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Clustere CPU și GPU ca un bord auto: încărcare, temperatură, ventilatoare și pompa AIO.",
@@ -308,14 +236,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "nl": {
-    "strings": {
-      "s.lhm.search": "Sensoren zoeken",
-      "s.lhm.loading": "Sensoren laden…",
-      "s.lhm.unavailable": "LibreHardwareMonitor is niet beschikbaar. Start de webserver op deze computer.",
-      "s.lhm.empty": "Geen overeenkomende sensoren",
-      "s.lhm.none": "Geen",
-      "s.lhm.other": "Overig"
-    },
     "catalog": {
       "Hero clusters": "Hoofdclusters",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU- en GPU-clusters als een autodashboard: belasting, temperatuur, ventilatoren en de AIO-pomp.",
@@ -343,14 +263,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "pl": {
-    "strings": {
-      "s.lhm.search": "Szukaj czujników",
-      "s.lhm.loading": "Wczytywanie czujników…",
-      "s.lhm.unavailable": "LibreHardwareMonitor jest niedostępny. Uruchom jego serwer WWW na tym komputerze.",
-      "s.lhm.empty": "Brak pasujących czujników",
-      "s.lhm.none": "Brak",
-      "s.lhm.other": "Inne"
-    },
     "catalog": {
       "Hero clusters": "Klastry główne",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Klastry CPU i GPU jak deska rozdzielcza: obciążenie, temperatura, wentylatory i pompa AIO.",
@@ -378,14 +290,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "ru": {
-    "strings": {
-      "s.lhm.search": "Поиск датчиков",
-      "s.lhm.loading": "Загрузка датчиков…",
-      "s.lhm.unavailable": "LibreHardwareMonitor недоступен. Запустите его веб-сервер на этом компьютере.",
-      "s.lhm.empty": "Нет подходящих датчиков",
-      "s.lhm.none": "Нет",
-      "s.lhm.other": "Другое"
-    },
     "catalog": {
       "Hero clusters": "Главные кластеры",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Кластеры CPU и GPU как на приборной панели: нагрузка, температура, вентиляторы и помпа СЖО.",
@@ -413,14 +317,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "el": {
-    "strings": {
-      "s.lhm.search": "Αναζήτηση αισθητήρων",
-      "s.lhm.loading": "Φόρτωση αισθητήρων…",
-      "s.lhm.unavailable": "Το LibreHardwareMonitor δεν είναι διαθέσιμο. Ξεκινήστε τον διακομιστή ιστού σε αυτόν τον υπολογιστή.",
-      "s.lhm.empty": "Δεν υπάρχουν αντίστοιχοι αισθητήρες",
-      "s.lhm.none": "Κανένας",
-      "s.lhm.other": "Άλλο"
-    },
     "catalog": {
       "Hero clusters": "Κύρια ταμπλό",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Ταμπλό CPU και GPU σαν αυτοκινήτου: φόρτος, θερμοκρασία, ανεμιστήρες και αντλία AIO.",
@@ -448,14 +344,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "vi": {
-    "strings": {
-      "s.lhm.search": "Tìm cảm biến",
-      "s.lhm.loading": "Đang tải cảm biến…",
-      "s.lhm.unavailable": "LibreHardwareMonitor không khả dụng. Hãy chạy máy chủ web trên máy này.",
-      "s.lhm.empty": "Không có cảm biến phù hợp",
-      "s.lhm.none": "Không chọn",
-      "s.lhm.other": "Khác"
-    },
     "catalog": {
       "Hero clusters": "Cụm đồng hồ chính",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Cụm CPU và GPU kiểu bảng đồng hồ xe: tải, nhiệt độ, quạt và bơm AIO.",
@@ -483,14 +371,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "zh": {
-    "strings": {
-      "s.lhm.search": "搜索传感器",
-      "s.lhm.loading": "正在加载传感器…",
-      "s.lhm.unavailable": "LibreHardwareMonitor 不可用。请在这台电脑上启动其网页服务器。",
-      "s.lhm.empty": "没有匹配的传感器",
-      "s.lhm.none": "无",
-      "s.lhm.other": "其他"
-    },
     "catalog": {
       "Hero clusters": "主仪表组",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU 与 GPU 汽车仪表组：负载、温度、风扇和一体式水冷泵。",
@@ -518,14 +398,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "ja": {
-    "strings": {
-      "s.lhm.search": "センサーを検索",
-      "s.lhm.loading": "センサーを読み込み中…",
-      "s.lhm.unavailable": "LibreHardwareMonitor を利用できません。このパソコンで Web サーバーを起動してください。",
-      "s.lhm.empty": "一致するセンサーがありません",
-      "s.lhm.none": "なし",
-      "s.lhm.other": "その他"
-    },
     "catalog": {
       "Hero clusters": "ヒーロークラスター",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU と GPU の車載メーター風クラスター：負荷、温度、ファン、AIO ポンプ。",
@@ -553,14 +425,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "ko": {
-    "strings": {
-      "s.lhm.search": "센서 검색",
-      "s.lhm.loading": "센서 불러오는 중…",
-      "s.lhm.unavailable": "LibreHardwareMonitor를 사용할 수 없습니다. 이 컴퓨터에서 웹 서버를 시작하세요.",
-      "s.lhm.empty": "일치하는 센서 없음",
-      "s.lhm.none": "없음",
-      "s.lhm.other": "기타"
-    },
     "catalog": {
       "Hero clusters": "히어로 클러스터",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU와 GPU 자동차 계기판 클러스터: 부하, 온도, 팬, AIO 펌프.",
@@ -588,14 +452,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "id": {
-    "strings": {
-      "s.lhm.search": "Cari sensor",
-      "s.lhm.loading": "Memuat sensor…",
-      "s.lhm.unavailable": "LibreHardwareMonitor tidak tersedia. Jalankan server webnya di komputer ini.",
-      "s.lhm.empty": "Tidak ada sensor yang cocok",
-      "s.lhm.none": "Tidak ada",
-      "s.lhm.other": "Lainnya"
-    },
     "catalog": {
       "Hero clusters": "Kluster utama",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Kluster CPU dan GPU seperti dasbor mobil: beban, suhu, kipas, dan pompa AIO.",
@@ -623,14 +479,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "th": {
-    "strings": {
-      "s.lhm.search": "ค้นหาเซ็นเซอร์",
-      "s.lhm.loading": "กำลังโหลดเซ็นเซอร์…",
-      "s.lhm.unavailable": "LibreHardwareMonitor ใช้ไม่ได้ โปรดเริ่มเว็บเซิร์ฟเวอร์บนคอมพิวเตอร์นี้",
-      "s.lhm.empty": "ไม่มีเซ็นเซอร์ที่ตรงกัน",
-      "s.lhm.none": "ไม่มี",
-      "s.lhm.other": "อื่น ๆ"
-    },
     "catalog": {
       "Hero clusters": "คลัสเตอร์หลัก",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "คลัสเตอร์ CPU และ GPU แบบหน้าปัดรถ: โหลด อุณหภูมิ พัดลม และปั๊ม AIO",
@@ -658,14 +506,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "uk": {
-    "strings": {
-      "s.lhm.search": "Пошук датчиків",
-      "s.lhm.loading": "Завантаження датчиків…",
-      "s.lhm.unavailable": "LibreHardwareMonitor недоступний. Запустіть його вебсервер на цьому комп’ютері.",
-      "s.lhm.empty": "Немає відповідних датчиків",
-      "s.lhm.none": "Немає",
-      "s.lhm.other": "Інше"
-    },
     "catalog": {
       "Hero clusters": "Головні кластери",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Кластери CPU і GPU як на панелі авто: навантаження, температура, вентилятори й помпа СРО.",
@@ -693,14 +533,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "hi": {
-    "strings": {
-      "s.lhm.search": "सेंसर खोजें",
-      "s.lhm.loading": "सेंसर लोड हो रहे हैं…",
-      "s.lhm.unavailable": "LibreHardwareMonitor उपलब्ध नहीं है। इस कंप्यूटर पर उसका वेब सर्वर चलाएँ।",
-      "s.lhm.empty": "कोई मेल खाता सेंसर नहीं",
-      "s.lhm.none": "कोई नहीं",
-      "s.lhm.other": "अन्य"
-    },
     "catalog": {
       "Hero clusters": "मुख्य क्लस्टर",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU और GPU कार-डैशबोर्ड क्लस्टर: लोड, तापमान, पंखे और AIO पंप।",
@@ -728,14 +560,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "cs": {
-    "strings": {
-      "s.lhm.search": "Hledat senzory",
-      "s.lhm.loading": "Načítání senzorů…",
-      "s.lhm.unavailable": "LibreHardwareMonitor není dostupný. Spusťte jeho webový server na tomto počítači.",
-      "s.lhm.empty": "Žádné odpovídající senzory",
-      "s.lhm.none": "Žádný",
-      "s.lhm.other": "Jiné"
-    },
     "catalog": {
       "Hero clusters": "Hlavní clustery",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "Clustery CPU a GPU jako palubní deska: zátěž, teplota, ventilátory a čerpadlo AIO.",
@@ -763,14 +587,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "ar": {
-    "strings": {
-      "s.lhm.search": "البحث في المستشعرات",
-      "s.lhm.loading": "جارٍ تحميل المستشعرات…",
-      "s.lhm.unavailable": "LibreHardwareMonitor غير متاح. شغّل خادم الويب على هذا الكمبيوتر.",
-      "s.lhm.empty": "لا توجد مستشعرات مطابقة",
-      "s.lhm.none": "بدون",
-      "s.lhm.other": "أخرى"
-    },
     "catalog": {
       "Hero clusters": "مجموعات العدادات",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "مجموعات CPU وGPU كلوحة سيارة: الحمل ودرجة الحرارة والمراوح ومضخة AIO.",
@@ -798,14 +614,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "fa": {
-    "strings": {
-      "s.lhm.search": "جستجوی حسگرها",
-      "s.lhm.loading": "در حال بارگذاری حسگرها…",
-      "s.lhm.unavailable": "LibreHardwareMonitor در دسترس نیست. وب‌سرور آن را روی این رایانه اجرا کنید.",
-      "s.lhm.empty": "حسگر منطبقی نیست",
-      "s.lhm.none": "هیچ",
-      "s.lhm.other": "سایر"
-    },
     "catalog": {
       "Hero clusters": "خوشه‌های اصلی",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "خوشه‌های CPU و GPU شبیه داشبورد خودرو: بار، دما، فن‌ها و پمپ AIO.",
@@ -833,14 +641,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     }
   },
   "zh-Hant": {
-    "strings": {
-      "s.lhm.search": "搜尋感測器",
-      "s.lhm.loading": "正在載入感測器…",
-      "s.lhm.unavailable": "LibreHardwareMonitor 無法使用。請在這台電腦上啟動其網頁伺服器。",
-      "s.lhm.empty": "沒有相符的感測器",
-      "s.lhm.none": "無",
-      "s.lhm.other": "其他"
-    },
     "catalog": {
       "Hero clusters": "主儀表組",
       "CPU and GPU car-dashboard clusters: load, temperature, fans and the AIO pump.": "CPU 與 GPU 汽車儀表組：負載、溫度、風扇與一體式水冷泵。",

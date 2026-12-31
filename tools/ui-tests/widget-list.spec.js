@@ -55,7 +55,7 @@ test('every word typed has to match, in any order, and the count says how many w
 
 test('when no widget has all the words, the ones that have some come, and it is said', async ({ page }) => {
   await open(page);
-  await search(page, 'cpu gpu');
+  await search(page, 'docker gpu');
   await expect(page.locator('#palCount')).toContainText('No widget has all of these words');
   const found = await names(page);
   expect(found).toContain('GPU details');

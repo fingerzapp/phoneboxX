@@ -340,7 +340,7 @@
   const heroDemo = new URLSearchParams(location.search).has('heroHot') ? 'hot' : new URLSearchParams(location.search).has('heroNormal') ? 'normal' : null;
   const demoSensors = () => [
     { id: '/lpc/nct6798d/0/fan/1', name: 'CPU Fan', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(33, 780, 1240, 0, 15)), unit: 'RPM' },
-    { id: '/demo/lpc/control/cpu-fan', name: 'CPU Fan', hardware: 'Demo cooling', value: heroDemo === 'hot' ? 97 : 75, unit: '%' },
+    { id: '/demo/lpc/control/cpu-fan', name: 'Cooler control', hardware: 'Demo cooling', value: heroDemo === 'hot' ? 97 : 75, unit: '%' },
     { id: '/demo/lpc/control/pump', name: 'Pump Fan', hardware: 'Demo cooling', value: heroDemo === 'hot' ? 92 : 78, unit: '%' },
     { id: '/lpc/nct6798d/0/temperature/2', name: 'Motherboard', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(80, 36, 41) * 10) / 10, unit: '°C' },
     { id: '/lpc/nct6798d/0/voltage/1', name: '+12V', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(20, 12.02, 12.12) * 1000) / 1000, unit: 'V' },
