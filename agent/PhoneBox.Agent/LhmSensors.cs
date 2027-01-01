@@ -6,7 +6,7 @@ namespace PhoneBox.Agent;
 
 /// <summary>One sensor of LibreHardwareMonitor: its id there, its name, the hardware it belongs to, and the value with its
 /// unit. Temperatures are always °C and transfer rates B/s; everything else keeps the unit LibreHardwareMonitor gave.</summary>
-public sealed record LhmSensorReading(string Id, string Name, string Hardware, double Value, string Unit);
+public sealed record LhmSensorReading(string Id, string Name, string Hardware, double Value, string Unit, string Type = "", string Path = "");
 
 /// <summary>
 /// Any LibreHardwareMonitor sensor as a metric (#1345): a fan of the mainboard, the water temperature, a voltage. The panel
@@ -19,35 +19,48 @@ internal static partial class LhmSensors
     internal const int MaxShown = 64, MaxListed = 2000, MaxIdLength = 300;
     private const int MaxDepth = 12;
 
-    /// <summary>The ids of the sensors that widgets on enabled pages show: their Sensor option, while their metric is a sensor.</summary>
-    internal static HashSet<string> Shown(AgentConfig cfg) => cfg.Widgets(enabledPagesOnly: true)
-        .Where(w => w.Type switch
+    /// <summary>The ids of the sensors that widgets on enabled pages show: their Sensor option, while their metric is a sensor,
+    /// and the fan and pump sensors a Hero clusters widget names.</summary>
+    internal static HashSet<string> Shown(AgentConfig cfg)
+    {
+        var ids = new List<string>();
+        foreach (var w in cfg.Widgets(enabledPagesOnly: true))
         {
-            "stat" or "gauge" => w.Str("metric") == Metric,
-            "chart" => w.Opt("metrics") is { ValueKind: JsonValueKind.Array } series
-                && series.EnumerateArray().Any(v => v.ValueKind == JsonValueKind.String && v.GetString() == Metric),
-            _ => false,
-        })
-        .Select(w => w.Str("sensor")).OfType<string>().Where(id => id.Length is > 0 and <= MaxIdLength)
-        .Distinct(StringComparer.Ordinal).Take(MaxShown).ToHashSet(StringComparer.Ordinal);
+            if (w.Type is "stat" or "gauge" && w.Str("metric") == Metric) ids.Add(w.Str("sensor") ?? "");
+            else if (w.Type == "chart" && w.Opt("metrics") is { ValueKind: JsonValueKind.Array } series
+                && series.EnumerateArray().Any(v => v.ValueKind == JsonValueKind.String && v.GetString() == Metric))
+                ids.Add(w.Str("sensor") ?? "");
+            else if (w.Type == "hero")
+            {
+                ids.Add(w.Str("cpuFanSensor") ?? "");
+                ids.Add(w.Str("pumpSensor") ?? "");
+                if (w.Str("gpuFanMode") is "control" or "rpm") ids.Add(w.Str("gpuFanSensor") ?? "");
+            }
+        }
+        return ids.Where(id => id.Length is > 0 and <= MaxIdLength).Distinct(StringComparer.Ordinal).Take(MaxShown).ToHashSet(StringComparer.Ordinal);
+    }
 
     /// <summary>The sensors in a <c>data.json</c> tree, in its order: all of them, or only the <paramref name="wanted"/> ones.</summary>
     internal static List<LhmSensorReading> Read(JsonElement root, IReadOnlySet<string>? wanted = null)
     {
         var found = new List<LhmSensorReading>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        if (wanted is not { Count: 0 }) Visit(root, null, "", "", 0);
+        if (wanted is not { Count: 0 }) Visit(root, null, "", "", "", 0);
         return found;
 
         // group and over: the texts one and two levels above a node
-        void Visit(JsonElement node, string? hardware, string group, string over, int depth)
+        void Visit(JsonElement node, string? hardware, string path, string group, string over, int depth)
         {
             if (node.ValueKind != JsonValueKind.Object || depth > MaxDepth || found.Count >= (wanted?.Count ?? MaxListed)) return;
             var text = Str(node, "Text") ?? "";
-            if (Str(node, "HardwareId") is not null) hardware = text;
+            if (Str(node, "HardwareId") is not null)
+            {
+                hardware = text;
+                path = path.Length == 0 ? text : path + " › " + text;
+            }
             if (node.TryGetProperty("Children", out var kids) && kids.ValueKind == JsonValueKind.Array && kids.GetArrayLength() > 0)
             {
-                foreach (var kid in kids.EnumerateArray()) Visit(kid, hardware, text, group, depth + 1);
+                foreach (var kid in kids.EnumerateArray()) Visit(kid, hardware, path, text, group, depth + 1);
                 return;
             }
             if (text.Length == 0 || Parse(Str(node, "Value")) is not { } value) return;
@@ -55,7 +68,7 @@ internal static partial class LhmSensors
             var owner = hardware ?? over;
             var id = Str(node, "SensorId") is { Length: > 0 } own ? own : $"{owner}/{group}/{text}";
             if (id.Length > MaxIdLength || wanted?.Contains(id) == false || !seen.Add(id)) return;
-            found.Add(new LhmSensorReading(id, text, owner, value.Value, value.Unit));
+            found.Add(new LhmSensorReading(id, text, owner, value.Value, value.Unit, Str(node, "Type") ?? "", path.Length > 0 ? path : owner));
         }
     }
 

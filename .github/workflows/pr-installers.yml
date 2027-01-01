@@ -1,0 +1,110 @@
+# Ready-to-install Windows agent zip and Android APK for this pull request.
+# Same packaging as scripts/build.ps1 and the release zip: a self-contained PhoneBoxAgent.exe
+# plus the files that ship next to it. No .NET, JDK or Android SDK is needed on the user's PC.
+name: PR installers
+
+on:
+  push:
+    branches: [cursor/hero-clusters-f84a]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-installers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64 agent and APK
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Read the version
+        shell: pwsh
+        run: |
+          $version = ([regex]'<Version>([^<]+)</Version>').Match((Get-Content -Raw agent/PhoneBox.Agent/PhoneBox.Agent.csproj)).Groups[1].Value
+          if (-not $version) { throw 'version missing' }
+          echo "PHONEBOX_VERSION=$version" >> $env:GITHUB_ENV
+      - name: Use the release keystore when the repository has one
+        id: signing
+        shell: pwsh
+        env:
+          KEYSTORE: ${{ secrets.PHONEBOX_KEYSTORE_BASE64 }}
+          PHONEBOX_STORE_PASSWORD: ${{ secrets.PHONEBOX_STORE_PASSWORD }}
+          PHONEBOX_KEY_ALIAS: ${{ secrets.PHONEBOX_KEY_ALIAS }}
+          PHONEBOX_KEY_PASSWORD: ${{ secrets.PHONEBOX_KEY_PASSWORD }}
+        run: |
+          if ($env:KEYSTORE) {
+            $path = Join-Path $env:RUNNER_TEMP 'release.keystore'
+            [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:KEYSTORE))
+            echo "PHONEBOX_STORE_FILE=$path" >> $env:GITHUB_ENV
+            echo "PHONEBOX_STORE_PASSWORD=$env:PHONEBOX_STORE_PASSWORD" >> $env:GITHUB_ENV
+            echo "PHONEBOX_KEY_ALIAS=$env:PHONEBOX_KEY_ALIAS" >> $env:GITHUB_ENV
+            echo "PHONEBOX_KEY_PASSWORD=$env:PHONEBOX_KEY_PASSWORD" >> $env:GITHUB_ENV
+            echo "kind=release" >> $env:GITHUB_OUTPUT
+            echo "APK signing: repository release keystore"
+          } else {
+            echo "kind=debug" >> $env:GITHUB_OUTPUT
+            echo "APK signing: debug key (no PHONEBOX_KEYSTORE_BASE64 secret)"
+          }
+      - name: Build the release APK
+        shell: pwsh
+        working-directory: android
+        run: .\gradlew.bat assembleGithubRelease --console=plain
+      - name: Publish the Windows x64 agent
+        shell: pwsh
+        run: |
+          dotnet publish agent/PhoneBox.Agent -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -p:PublishSingleFile=true -o out --nologo
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Smoke-test the agent
+        shell: pwsh
+        run: |
+          python tools/smoke-agent.py out/PhoneBoxAgent.exe --version $env:PHONEBOX_VERSION
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Package like the stock Windows release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item android/app/build/outputs/apk/github/release/app-github-release.apk "dist/PhoneBox-$env:PHONEBOX_VERSION.apk"
+          Compress-Archive -Path out/* -DestinationPath "dist/PhoneBoxAgent-$env:PHONEBOX_VERSION-win-x64.zip"
+          $note = if ('${{ steps.signing.outputs.kind }}' -eq 'release') {
+            'This APK is signed with the repository release keystore. If that is the same key as the official PhoneBox release, Android can update the installed app in place.'
+          } else {
+            'This APK is signed with the Android debug key, not the official PhoneBox release key. Android will refuse to update the stock app. Uninstall PhoneBox on the tablet first, install this APK, then pair again. Settings on the computer are kept.'
+          }
+          Set-Content -Path dist/INSTALL.txt -Value @"
+          PhoneBox $env:PHONEBOX_VERSION test build from this pull request.
+
+          Windows agent: quit PhoneBox, then copy the unzipped files into %LOCALAPPDATA%\PhoneBox\app
+          and start PhoneBoxAgent.exe from that folder. Settings stay in %APPDATA%\PhoneBox.
+          This build checks ersinkoc/phonebox for releases. Turn off Settings > General > Updates >
+          "Install new releases automatically", and do not press Update now, or a newer official
+          release will replace this agent.
+
+          $note
+          "@
+          Get-ChildItem dist | Format-Table Name, Length
+      - name: Remove the signing key
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $env:RUNNER_TEMP 'release.keystore')
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PhoneBox-${{ env.PHONEBOX_VERSION }}-win-x64
+          path: dist/PhoneBoxAgent-${{ env.PHONEBOX_VERSION }}-win-x64.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PhoneBox-${{ env.PHONEBOX_VERSION }}-apk
+          path: |
+            dist/PhoneBox-${{ env.PHONEBOX_VERSION }}.apk
+            dist/INSTALL.txt

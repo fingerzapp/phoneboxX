@@ -30,9 +30,9 @@ public class LhmSensorsTests
 
     [Fact]
     public void EverySensorComesWithItsHardwareAndUnit() => Assert.Equal(
-        [new("/lpc/nct6798d/0/voltage/0", "Vcore", "Nuvoton NCT6798D", 1.248, "V"),
-         new("/lpc/nct6798d/0/fan/0", "Fan #1", "Nuvoton NCT6798D", 1450, "RPM"),
-         new("/nvme/0/throughput/1", "Read Rate", "SSD", 1.5 * 1024 * 1024, "B/s")], Read(Tree));
+        [new("/lpc/nct6798d/0/voltage/0", "Vcore", "Nuvoton NCT6798D", 1.248, "V", "Voltage", "ASUS ROG › Nuvoton NCT6798D"),
+         new("/lpc/nct6798d/0/fan/0", "Fan #1", "Nuvoton NCT6798D", 1450, "RPM", "Fan", "ASUS ROG › Nuvoton NCT6798D"),
+         new("/nvme/0/throughput/1", "Read Rate", "SSD", 1.5 * 1024 * 1024, "B/s", "Throughput", "SSD")], Read(Tree));
 
     [Fact]
     public void OnlyTheWantedOnesAreRead()
@@ -50,7 +50,7 @@ public class LhmSensorsTests
               {"Text":"Fan #1","Value":"900 RPM","Children":[]}]}]}]}]}
             """;
         var fan = Assert.Single(Read(old));
-        Assert.Equal(new LhmSensorReading("Board/Fans/Fan #1", "Fan #1", "Board", 900, "RPM"), fan);
+        Assert.Equal(new LhmSensorReading("Board/Fans/Fan #1", "Fan #1", "Board", 900, "RPM", "", "Board"), fan);
         Assert.Equal(fan, Assert.Single(Read(old, fan.Id)));
     }
 
@@ -93,6 +93,34 @@ public class LhmSensorsTests
                 W("stat", "cpu", "/left-over"), W("stat", "sensor", ""), W("stat", "sensor", new string('x', LhmSensors.MaxIdLength + 1))] },
             new PageConfig { Enabled = false, Widgets = [W("stat", "sensor", "/off")] }] };
         Assert.Equal(["/a", "/b"], LhmSensors.Shown(cfg).Order());
+        var hero = new WidgetConfig { Type = "hero" };
+        hero.Set("cpuFanSensor", "/fan");
+        hero.Set("pumpSensor", "/pump");
+        hero.Set("gpuFanMode", "rpm");
+        hero.Set("gpuFanSensor", "/gpu-fan");
+        var heroCfg = new AgentConfig { Pages = [new PageConfig { Widgets = [hero] }] };
+        Assert.Equal(["/fan", "/gpu-fan", "/pump"], LhmSensors.Shown(heroCfg).Order());
+    }
+
+    [Fact]
+    public void MotherboardFanAndControlSensorsKeepTheirPathAndLiveValue()
+    {
+        // LibreHardwareMonitor 0.9.x data.json: the chip sits under the motherboard, fans and controls are two groups down.
+        const string board = """
+            {"Text":"Sensor","Children":[{"Text":"DESKTOP","Children":[
+              {"Text":"MSI MAG B650","HardwareId":"/motherboard","Children":[
+                {"Text":"Nuvoton NCT6799D","HardwareId":"/lpc/nct6799d/0","Children":[
+                  {"Text":"Fans","Children":[
+                    {"Text":"Fan #2","Value":"1450 RPM","SensorId":"/lpc/nct6799d/0/fan/1","Type":"Fan","Children":[]},
+                    {"Text":"Fan #1","Value":"0 RPM","SensorId":"/lpc/nct6799d/0/fan/0","Type":"Fan","Children":[]}]},
+                  {"Text":"Controls","Children":[
+                    {"Text":"Fan #2","Value":"70,0 %","SensorId":"/lpc/nct6799d/0/control/1","Type":"Control","Children":[]}]}]}]}]}]}
+            """;
+        var read = Read(board);
+        Assert.Contains(read, s => s.Id == "/lpc/nct6799d/0/fan/1" && s.Name == "Fan #2" && s.Type == "Fan" && s.Value == 1450 && s.Unit == "RPM"
+            && s.Path == "MSI MAG B650 › Nuvoton NCT6799D");
+        Assert.Contains(read, s => s.Id == "/lpc/nct6799d/0/fan/0" && s.Value == 0 && s.Type == "Fan");
+        Assert.Contains(read, s => s.Id == "/lpc/nct6799d/0/control/1" && s.Type == "Control" && s.Value == 70 && s.Unit == "%");
     }
 
     [Fact]

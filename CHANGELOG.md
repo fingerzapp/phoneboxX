@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.11 — 2026-12-31
+
+- **Hero clusters**: a car-dashboard widget for CPU and GPU load, temperature, fans and the AIO pump. Fan and pump speed can come from any LibreHardwareMonitor sensor, as control % or as RPM against a maximum you type. A missing sensor shows a dash.
+
 ## 0.13.10 — 2026-12-30
 
 - **Task board: Todoist** ([#2806](https://github.com/ersinkoc/phonebox/pull/2806), thanks @bernardonogueira8): your inbox, what is due today, what is planned or all tasks. Connect it in Settings › Connections › Todoist. Completing a task from the phone and opening it on the computer are options, off by default.

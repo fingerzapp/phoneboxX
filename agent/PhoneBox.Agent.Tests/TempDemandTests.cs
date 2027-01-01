@@ -19,6 +19,7 @@ public sealed class TempDemandTests
     [InlineData("""[{"type":"gpu"}]""", true)]
     [InlineData("""[{"type":"pet"}]""", true)]
     [InlineData("""[{"type":"html"}]""", true)]                                // Custom HTML gets the whole state
+    [InlineData("""[{"type":"hero"}]""", true)]
     [InlineData("""[{"type":"stack","options":{"widgets":[{"type":"stat"}]}}]""", true)]
     [InlineData("""[{"type":"clock"},{"type":"media"},{"type":"forecast"}]""", false)]
     [InlineData("""[{"type":"quotas"},{"type":"sessions"},{"type":"shortcuts"}]""", false)]

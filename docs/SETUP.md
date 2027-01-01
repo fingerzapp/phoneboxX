@@ -375,6 +375,10 @@ PhoneBox reads LibreHardwareMonitor's sensor list from `http://127.0.0.1:8085/da
 3. Check `http://127.0.0.1:<port>/data.json` in a browser on the PC. PhoneBox shows the CPU temperature, package power
    and extra GPU values as your hardware reports them. If the previous port was unavailable, the next reading can take
    up to 30 seconds.
+   The **Hero clusters** widget can also pick any LibreHardwareMonitor fan or control sensor (for example an AIO pump
+   or a CPU fan on a motherboard header). In **Settings › Pages**, select the widget, search the sensor list grouped
+   by hardware, then choose **Control %** or **RPM**. For RPM, type that fan's or pump's maximum RPM; the panel shows
+   RPM ÷ max RPM, clamped to 0–100. Those sensors are read only while an enabled page shows the widget.
 4. To keep it running: **Options › Start Minimized**, **Minimize To Tray** and **Run On Windows Startup**.
 
 PhoneBox reads NVIDIA cards with `nvidia-smi` as well, one long-running process, only while a panel shows GPU data (a GPU
