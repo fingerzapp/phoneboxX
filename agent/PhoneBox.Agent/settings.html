@@ -5076,9 +5076,11 @@ function buildOptionField(w, o, onValChange, stack) {
         const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
         const groups = new Map();
         for (const r of all || []) {
-          if (r.id !== selected && !words.every((x) => `${r.hardware} ${r.name} ${r.unit}`.toLowerCase().includes(x))) continue;
+          if (r.id !== selected && !words.every((x) => `${r.path || ''} ${r.hardware} ${r.name} ${r.unit} ${r.type || ''}`.toLowerCase().includes(x))) continue;
           if (!groups.has(r.hardware)) groups.set(r.hardware, []);
-          groups.get(r.hardware).push(h('option', { value: r.id, selected: r.id === selected }, `${r.name} (${+r.value.toFixed(2)}${r.unit ? ' ' + r.unit : ''})`));
+          const value = `${+r.value.toFixed(2)}${r.unit ? ' ' + r.unit : ''}`;
+          const label = o.fans ? `${r.path || r.hardware || '—'} › ${r.name} (${value})` : `${r.name} (${value})`;
+          groups.get(r.hardware).push(h('option', { value: r.id, selected: r.id === selected }, label));
         }
         const gone = selected && !(all || []).some((r) => r.id === selected);
         select.replaceChildren(h('option', { value: '', selected: !selected }, t('s.sensor.none')),
@@ -5092,7 +5094,11 @@ function buildOptionField(w, o, onValChange, stack) {
         try { list = (await (await fetch('/api/sensors')).json()).sensors; } catch (_) { }
         if (mine !== seq) return;
         all = Array.isArray(list) ? list.filter((r) => typeof r?.id === 'string' && Number.isFinite(r.value)) : null;
-        note.hidden = !!all;
+        if (!all) note.textContent = t('s.sensor.needs');
+        else if (o.fans && !all.some((r) => r.type === 'Fan' || r.type === 'Control' || r.unit === 'RPM'))
+          note.textContent = t('s.hero.noFans');
+        else note.textContent = '';
+        note.hidden = !note.textContent;
         fill();
       };
       fill();

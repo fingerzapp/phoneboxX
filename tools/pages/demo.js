@@ -339,12 +339,12 @@
   // ---- made-up computer
   const heroDemo = new URLSearchParams(location.search).has('heroHot') ? 'hot' : new URLSearchParams(location.search).has('heroNormal') ? 'normal' : null;
   const demoSensors = () => [
-    { id: '/lpc/nct6798d/0/fan/1', name: 'CPU Fan', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(33, 780, 1240, 0, 15)), unit: 'RPM' },
-    { id: '/demo/lpc/control/cpu-fan', name: 'Cooler control', hardware: 'Demo cooling', value: heroDemo === 'hot' ? 97 : 75, unit: '%' },
-    { id: '/demo/lpc/control/pump', name: 'Pump Fan', hardware: 'Demo cooling', value: heroDemo === 'hot' ? 92 : 78, unit: '%' },
-    { id: '/lpc/nct6798d/0/temperature/2', name: 'Motherboard', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(80, 36, 41) * 10) / 10, unit: '°C' },
-    { id: '/lpc/nct6798d/0/voltage/1', name: '+12V', hardware: 'Nuvoton NCT6798D', value: Math.round(wave(20, 12.02, 12.12) * 1000) / 1000, unit: 'V' },
-    { id: '/nvme/0/temperature/0', name: 'Temperature', hardware: 'Demo SSD 1TB', value: Math.round(wave(70, 42, 49)), unit: '°C' },
+    { id: '/lpc/nct6798d/0/fan/1', name: 'CPU Fan', hardware: 'Nuvoton NCT6798D', path: 'Demo board › Nuvoton NCT6798D', type: 'Fan', value: Math.round(wave(33, 780, 1240, 0, 15)), unit: 'RPM' },
+    { id: '/demo/lpc/control/cpu-fan', name: 'Cooler control', hardware: 'Demo cooling', path: 'Demo cooling', type: 'Control', value: heroDemo === 'hot' ? 97 : 75, unit: '%' },
+    { id: '/demo/lpc/control/pump', name: 'Pump Fan', hardware: 'Demo cooling', path: 'Demo cooling', type: 'Control', value: heroDemo === 'hot' ? 92 : 78, unit: '%' },
+    { id: '/lpc/nct6798d/0/temperature/2', name: 'Motherboard', hardware: 'Nuvoton NCT6798D', path: 'Demo board › Nuvoton NCT6798D', type: 'Temperature', value: Math.round(wave(80, 36, 41) * 10) / 10, unit: '°C' },
+    { id: '/lpc/nct6798d/0/voltage/1', name: '+12V', hardware: 'Nuvoton NCT6798D', path: 'Demo board › Nuvoton NCT6798D', type: 'Voltage', value: Math.round(wave(20, 12.02, 12.12) * 1000) / 1000, unit: 'V' },
+    { id: '/nvme/0/temperature/0', name: 'Temperature', hardware: 'Demo SSD 1TB', path: 'Demo SSD 1TB', type: 'Temperature', value: Math.round(wave(70, 42, 49)), unit: '°C' },
   ];
   const audio = { volume: 42, muted: false, canControl: true };
   const TRACKS = [['Midnight Circuit', 'Neon Harbor', 'Low Tide Lights', 214000], ['Paper Lanterns', 'Neon Harbor', 'Low Tide Lights', 187000], ['Slow Orbit', 'Hollow Pines', 'Northern Rooms', 243000]];

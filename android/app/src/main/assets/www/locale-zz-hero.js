@@ -17,6 +17,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "GPU fan from PhoneBox": "GPU fan from PhoneBox",
       "GPU fan sensor": "GPU fan sensor",
       "GPU fan maximum RPM": "GPU fan maximum RPM"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor answered, but it listed no fan or control sensors."
     }
   },
   "tr": {
@@ -44,6 +47,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU FAN",
       "GPU FAN": "GPU FAN",
       "AIO PUMP": "AIO POMPA"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor yanıt verdi ama fan veya kontrol sensörü listelemedi."
     }
   },
   "de": {
@@ -71,6 +77,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU-LÜFTER",
       "GPU FAN": "GPU-LÜFTER",
       "AIO PUMP": "AIO-PUMPE"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor hat geantwortet, aber keine Lüfter- oder Steuerungssensoren aufgeführt."
     }
   },
   "fr": {
@@ -98,6 +107,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENTIL. CPU",
       "GPU FAN": "VENTIL. GPU",
       "AIO PUMP": "POMPE AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor a répondu, mais n’a listé aucun capteur de ventilateur ou de contrôle."
     }
   },
   "es": {
@@ -125,6 +137,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENT. CPU",
       "GPU FAN": "VENT. GPU",
       "AIO PUMP": "BOMBA AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor respondió, pero no mostró sensores de ventilador ni de control."
     }
   },
   "it": {
@@ -152,6 +167,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENTOLA CPU",
       "GPU FAN": "VENTOLA GPU",
       "AIO PUMP": "POMPA AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor ha risposto, ma non ha elencato sensori di ventola o di controllo."
     }
   },
   "pt": {
@@ -179,6 +197,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENT. CPU",
       "GPU FAN": "VENT. GPU",
       "AIO PUMP": "BOMBA AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "O LibreHardwareMonitor respondeu, mas não listou sensores de ventoinha ou de controlo."
     }
   },
   "pt-BR": {
@@ -206,6 +227,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENT. CPU",
       "GPU FAN": "VENT. GPU",
       "AIO PUMP": "BOMBA AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "O LibreHardwareMonitor respondeu, mas não listou sensores de ventoinha ou de controle."
     }
   },
   "ro": {
@@ -233,6 +257,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENT. CPU",
       "GPU FAN": "VENT. GPU",
       "AIO PUMP": "POMPĂ AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor a răspuns, dar nu a listat senzori de ventilator sau de control."
     }
   },
   "nl": {
@@ -260,6 +287,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU-VENTILATOR",
       "GPU FAN": "GPU-VENTILATOR",
       "AIO PUMP": "AIO-POMP"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor antwoordde, maar gaf geen ventilator- of besturingssensoren."
     }
   },
   "pl": {
@@ -287,6 +317,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "WENT. CPU",
       "GPU FAN": "WENT. GPU",
       "AIO PUMP": "POMPA AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor odpowiedział, ale nie pokazał czujników wentylatora ani sterowania."
     }
   },
   "ru": {
@@ -314,6 +347,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "ВЕНТ. CPU",
       "GPU FAN": "ВЕНТ. GPU",
       "AIO PUMP": "ПОМПА СЖО"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor ответил, но не показал датчики вентиляторов или управления."
     }
   },
   "el": {
@@ -341,6 +377,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "ΑΝΕΜ. CPU",
       "GPU FAN": "ΑΝΕΜ. GPU",
       "AIO PUMP": "ΑΝΤΛΙΑ AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "Το LibreHardwareMonitor απάντησε, αλλά δεν εμφάνισε αισθητήρες ανεμιστήρα ή ελέγχου."
     }
   },
   "vi": {
@@ -368,6 +407,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "QUẠT CPU",
       "GPU FAN": "QUẠT GPU",
       "AIO PUMP": "BƠM AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor đã trả lời nhưng không liệt kê cảm biến quạt hoặc điều khiển."
     }
   },
   "zh": {
@@ -395,6 +437,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU 风扇",
       "GPU FAN": "GPU 风扇",
       "AIO PUMP": "水冷泵"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor 已响应，但没有列出风扇或控制传感器。"
     }
   },
   "ja": {
@@ -422,6 +467,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU ファン",
       "GPU FAN": "GPU ファン",
       "AIO PUMP": "AIO ポンプ"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor は応答しましたが、ファンまたは制御のセンサーがありません。"
     }
   },
   "ko": {
@@ -449,6 +497,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU 팬",
       "GPU FAN": "GPU 팬",
       "AIO PUMP": "AIO 펌프"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor가 응답했지만 팬 또는 제어 센서가 없습니다."
     }
   },
   "id": {
@@ -476,6 +527,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "KIPAS CPU",
       "GPU FAN": "KIPAS GPU",
       "AIO PUMP": "POMPA AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor menjawab, tetapi tidak menampilkan sensor kipas atau kontrol."
     }
   },
   "th": {
@@ -503,6 +557,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "พัดลม CPU",
       "GPU FAN": "พัดลม GPU",
       "AIO PUMP": "ปั๊ม AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor ตอบแล้ว แต่ไม่มีเซ็นเซอร์พัดลมหรือการควบคุม"
     }
   },
   "uk": {
@@ -530,6 +587,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "ВЕНТ. CPU",
       "GPU FAN": "ВЕНТ. GPU",
       "AIO PUMP": "ПОМПА СРО"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor відповів, але не показав датчики вентиляторів чи керування."
     }
   },
   "hi": {
@@ -557,6 +617,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU पंखा",
       "GPU FAN": "GPU पंखा",
       "AIO PUMP": "AIO पंप"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor ने उत्तर दिया, लेकिन पंखे या नियंत्रण सेंसर नहीं दिखाए।"
     }
   },
   "cs": {
@@ -584,6 +647,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "VENT. CPU",
       "GPU FAN": "VENT. GPU",
       "AIO PUMP": "ČERPADLO AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor odpověděl, ale neuvedl žádné senzory ventilátoru ani řízení."
     }
   },
   "ar": {
@@ -611,6 +677,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "مروحة CPU",
       "GPU FAN": "مروحة GPU",
       "AIO PUMP": "مضخة AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "استجاب LibreHardwareMonitor، لكنه لم يعرض مستشعرات مروحة أو تحكم."
     }
   },
   "fa": {
@@ -638,6 +707,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "فن CPU",
       "GPU FAN": "فن GPU",
       "AIO PUMP": "پمپ AIO"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor پاسخ داد، اما حسگر فن یا کنترل نشان نداد."
     }
   },
   "zh-Hant": {
@@ -665,6 +737,9 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
       "CPU FAN": "CPU 風扇",
       "GPU FAN": "GPU 風扇",
       "AIO PUMP": "水冷泵"
+    },
+    "strings": {
+      "s.hero.noFans": "LibreHardwareMonitor 已回應，但沒有列出風扇或控制感測器。"
     }
   }
 }));

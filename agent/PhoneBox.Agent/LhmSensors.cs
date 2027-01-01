@@ -6,7 +6,7 @@ namespace PhoneBox.Agent;
 
 /// <summary>One sensor of LibreHardwareMonitor: its id there, its name, the hardware it belongs to, and the value with its
 /// unit. Temperatures are always °C and transfer rates B/s; everything else keeps the unit LibreHardwareMonitor gave.</summary>
-public sealed record LhmSensorReading(string Id, string Name, string Hardware, double Value, string Unit);
+public sealed record LhmSensorReading(string Id, string Name, string Hardware, double Value, string Unit, string Type = "", string Path = "");
 
 /// <summary>
 /// Any LibreHardwareMonitor sensor as a metric (#1345): a fan of the mainboard, the water temperature, a voltage. The panel
@@ -45,18 +45,22 @@ internal static partial class LhmSensors
     {
         var found = new List<LhmSensorReading>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        if (wanted is not { Count: 0 }) Visit(root, null, "", "", 0);
+        if (wanted is not { Count: 0 }) Visit(root, null, "", "", "", 0);
         return found;
 
         // group and over: the texts one and two levels above a node
-        void Visit(JsonElement node, string? hardware, string group, string over, int depth)
+        void Visit(JsonElement node, string? hardware, string path, string group, string over, int depth)
         {
             if (node.ValueKind != JsonValueKind.Object || depth > MaxDepth || found.Count >= (wanted?.Count ?? MaxListed)) return;
             var text = Str(node, "Text") ?? "";
-            if (Str(node, "HardwareId") is not null) hardware = text;
+            if (Str(node, "HardwareId") is not null)
+            {
+                hardware = text;
+                path = path.Length == 0 ? text : path + " › " + text;
+            }
             if (node.TryGetProperty("Children", out var kids) && kids.ValueKind == JsonValueKind.Array && kids.GetArrayLength() > 0)
             {
-                foreach (var kid in kids.EnumerateArray()) Visit(kid, hardware, text, group, depth + 1);
+                foreach (var kid in kids.EnumerateArray()) Visit(kid, hardware, path, text, group, depth + 1);
                 return;
             }
             if (text.Length == 0 || Parse(Str(node, "Value")) is not { } value) return;
@@ -64,7 +68,7 @@ internal static partial class LhmSensors
             var owner = hardware ?? over;
             var id = Str(node, "SensorId") is { Length: > 0 } own ? own : $"{owner}/{group}/{text}";
             if (id.Length > MaxIdLength || wanted?.Contains(id) == false || !seen.Add(id)) return;
-            found.Add(new LhmSensorReading(id, text, owner, value.Value, value.Unit));
+            found.Add(new LhmSensorReading(id, text, owner, value.Value, value.Unit, Str(node, "Type") ?? "", path.Length > 0 ? path : owner));
         }
     }
 
